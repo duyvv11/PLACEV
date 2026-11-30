@@ -3,7 +3,7 @@ const {
   Model
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class place - categories extends Model {
+  class place_categories extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -13,13 +13,13 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  place - categories.init({
+  place_categories.init({
     place_id: DataTypes.INTEGER,
     category_id: DataTypes.INTEGER,
     is_primary: DataTypes.BOOLEAN
   }, {
     sequelize,
-    modelName: 'place-categories',
+    modelName: 'place_categories',
   });
-  return place - categories;
+  return place_categories;
 };

@@ -11,6 +11,10 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
+      // 1 review thuộc về 1 user duy nhất
+      this.belongsTo(models.User)
+      // mỗi review thuộc về 1 place 
+      this.belongsTo(models.places)
     }
   }
   reviews.init({
@@ -23,6 +27,7 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'reviews',
+    tableName:'reviews'
   });
   return reviews;
 };

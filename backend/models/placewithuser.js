@@ -3,7 +3,7 @@ const {
   Model
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
-  class PlaceWithUser extends Model {
+  class place_with_users extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -13,13 +13,14 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  PlaceWithUser.init({
+  place_with_users.init({
     user_id: DataTypes.INTEGER,
     place_id: DataTypes.INTEGER,
     role: DataTypes.STRING
   }, {
     sequelize,
-    modelName: 'PlaceWithUser',
+    modelName: 'place_with_users',
+    tableName:'place_with_users'
   });
-  return PlaceWithUser;
+  return place_with_users;
 };

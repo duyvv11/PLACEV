@@ -21,6 +21,7 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'reviews_reported',
+    tableName:'reviews_reported'
   });
   return reviews_reported;
 };

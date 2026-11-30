@@ -10,8 +10,12 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      // mỗi article thuộc về 1 user 
+      this.belongsTo(models.User)
+      // mỗi article thuộc về một place
+      this.belongsTo(models.places)
     }
+
   }
   articles.init({
     title: DataTypes.STRING,
@@ -22,6 +26,7 @@ module.exports = (sequelize, DataTypes) => {
   }, {
     sequelize,
     modelName: 'articles',
+    tableName:'articles'
   });
   return articles;
 };

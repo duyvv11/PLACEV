@@ -10,7 +10,8 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      // 1 ngày hoạt động thuộc về 1 User duy nhất
+      this.belongsTo(models.User)
     }
   }
   daily_user_activities.init({
